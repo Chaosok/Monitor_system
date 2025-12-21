@@ -69,15 +69,15 @@ classDiagram
 
 1. **L'Agent C** lit <mark>/proc/stat</mark> et <mark>/proc/meminfo</mark> toutes les 5 secondes (appels systèmes).
 2. Il traite les données brutes et calcule les pourcentages d'utilisation.
-3. Il insère les résultats dans **PostgreSQL** via la librairie libpq.
+3. Il insère les résultats dans **PostgreSQL** via la librairie <mark>libpq</mark>.
 4. L'application **Rails** interroge la base de données et affiche l'historique via **Chart.js**.
 
 ## Stack Technologique
 ### Backend Système (L'Agent)
 
 -**Langage** : C (Standard C99).
--**Librairies** : libpq (Interface C native pour PostgreSQL).
--**Système** : Appels systèmes Linux (Lecture fichiers /proc).
+-**Librairies** : <mark>libpq</mark> (Interface C native pour PostgreSQL).
+-**Système** : Appels systèmes Linux (Lecture fichiers <mark>/proc</mark>).
 -**Performance** : Allocation mémoire optimisée, démon léger.
 
 ### Frontend & Web (Le Dashboard)
@@ -87,17 +87,17 @@ classDiagram
 -**Frontend** : HTML5, CSS3, JavaScript (Chart.js).
 
 ## Structure du Projet
-system_monitor/
-├── agent_c/            # Code source du programme C
-│   ├── main.c          # Point d'entrée et gestion DB
-│   ├── monitor.c       # Logique de parsing système
-│   └── Makefile        # Script de compilation automatisé
-├── app/                # Cœur de l'application Rails
-│   ├── models/         # Modèle 'Metric'
-│   ├── controllers/    # Contrôleur Dashboard
-│   └── views/          # Vues HTML/ERB
-├── db/                 # Migrations SQL
-└── config/             # Configuration (routes, database.yml)
+    system_monitor/
+    ├── agent_c/            # Code source du programme C
+    │   ├── main.c          # Point d'entrée et gestion DB
+    │   ├── monitor.c       # Logique de parsing système
+    │   └── Makefile        # Script de compilation automatisé
+    ├── app/                # Cœur de l'application Rails
+    │   ├── models/         # Modèle 'Metric'
+    │   ├── controllers/    # Contrôleur Dashboard
+    │   └── views/          # Vues HTML/ERB
+    ├── db/                 # Migrations SQL
+    └── config/             # Configuration (routes, database.yml)
 
 ## Installation et Démarrage
 ### Prérequis
