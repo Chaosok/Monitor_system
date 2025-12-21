@@ -61,7 +61,8 @@ classDiagram
     PostgreSQL_Metrics_Table <.. MetricModel : ORM Mapping
     DashboardController --> MetricModel : SELECT
     DashboardController --> View_ChartJS : Affiche
-    
+```
+
 ---
 
 ## Flux de données
