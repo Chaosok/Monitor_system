@@ -61,3 +61,113 @@ classDiagram
     PostgreSQL_Metrics_Table <.. MetricModel : ORM Mapping
     DashboardController --> MetricModel : SELECT
     DashboardController --> View_ChartJS : Affiche
+    
+
+    Flux de données
+
+    L'Agent C lit /proc/stat et /proc/meminfo toutes les 5 secondes (appels systèmes).
+
+    Il traite les données brutes et calcule les pourcentages d'utilisation.
+
+    Il insère les résultats dans PostgreSQL via la librairie libpq.
+
+    L'application Rails interroge la base de données et affiche l'historique via Chart.js.
+
+Stack Technologique
+🖥️ Backend Système (L'Agent)
+
+    Langage : C (Standard C99)
+
+    Librairies : libpq (Interface C native pour PostgreSQL)
+
+    Système : Appels systèmes Linux (Lecture fichiers /proc)
+
+    Performance : Allocation mémoire optimisée, démon léger.
+
+🌐 Frontend & Web (Le Dashboard)
+
+    Framework : Ruby on Rails 7 (Architecture MVC)
+
+    Base de données : PostgreSQL
+
+    Frontend : HTML5, CSS3, JavaScript (Chart.js)
+
+Structure du Projet
+system_monitor/
+├── agent_c/            # Code source du programme C
+│   ├── main.c          # Point d'entrée et gestion DB
+│   ├── monitor.c       # Logique de parsing système
+│   └── Makefile        # Script de compilation automatisé
+├── app/                # Cœur de l'application Rails
+│   ├── models/         # Modèle 'Metric'
+│   ├── controllers/    # Contrôleur Dashboard
+│   └── views/          # Vues HTML/ERB
+├── db/                 # Migrations SQL
+└── config/             # Configuration (routes, database.yml)
+
+Installation et Démarrage
+Prérequis
+
+    Linux (Ubuntu/Debian) ou WSL2
+
+    GCC & Make (sudo apt install build-essential)
+
+    PostgreSQL & LibPQ (sudo apt install postgresql libpq-dev)
+
+    Ruby 3.2+ & Rails 7
+
+1. Configuration de la Base de Données
+
+Initialisez l'application Web et la structure SQL.
+# Installer les dépendances Ruby
+bundle install
+
+# Créer la base et la table 'metrics'
+rails db:create
+rails db:migrate
+
+2. Compilation de l'Agent C
+
+Compilez le programme de surveillance.
+cd agent_c
+make
+# Cela génère un exécutable nommé 'monitor'
+
+Utilisation
+
+Pour voir le projet fonctionner, vous devez lancer deux terminaux simultanés.
+
+Terminal 1 : Le Serveur Web
+# À la racine du projet
+rails server
+# Le site sera accessible sur http://localhost:3000
+
+Terminal 2 : La Sonde Système (Agent C)
+# Dans le dossier agent_c
+./monitor
+# Le programme commencera à envoyer des données à la BDD.
+# Appuyez sur Ctrl+C pour arrêter.
+
+Roadmap & Fonctionnalités
+
+    [x] Phase 1 : Infrastructure (Rails + Postgres + LibPQ configurés)
+
+    [x] Phase 2 : Base de Données (Modèle Metric créé et migré)
+
+    [ ] Phase 3 : Agent C
+
+        [ ] Connexion PostgreSQL via C
+
+        [ ] Algorithme de lecture CPU (/proc/stat)
+
+        [ ] Algorithme de lecture RAM (/proc/meminfo)
+
+    [ ] Phase 4 : Interface Web
+
+        [ ] Contrôleur et API JSON
+
+        [ ] Intégration Graphique (Chart.js)
+
+Auteur
+
+Projet développé par [Votre Nom] dans le cadre d'un portfolio Full Stack (Programmation Système + Web). License MIT.
