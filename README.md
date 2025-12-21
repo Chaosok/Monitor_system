@@ -75,10 +75,10 @@ classDiagram
 ## Stack Technologique
 ### Backend Système (L'Agent)
 
--**Langage** : C (Standard C99).
--**Librairies** : <mark>libpq</mark> (Interface C native pour PostgreSQL).
--**Système** : Appels systèmes Linux (Lecture fichiers <mark>/proc</mark>).
--**Performance** : Allocation mémoire optimisée, démon léger.
+- **Langage** : C (Standard C99).
+- **Librairies** : <mark>libpq</mark> (Interface C native pour PostgreSQL).
+- **Système** : Appels systèmes Linux (Lecture fichiers <mark>/proc</mark>).
+- **Performance** : Allocation mémoire optimisée, démon léger.
 
 ### Frontend & Web (Le Dashboard)
 
@@ -102,66 +102,57 @@ classDiagram
 ## Installation et Démarrage
 ### Prérequis
 
-    Linux (Ubuntu/Debian) ou WSL2
-
-    GCC & Make (sudo apt install build-essential)
-
-    PostgreSQL & LibPQ (sudo apt install postgresql libpq-dev)
-
-    Ruby 3.2+ & Rails 7
+- Linux (Ubuntu/Debian) ou WSL2.
+- GCC & Make (<mark>sudo apt install build-essential</mark>).
+- PostgreSQL & LibPQ (<mark>sudo apt install postgresql libpq-dev</mark>).
+- Ruby 3.2+ & Rails 7.
 
 ### 1. Configuration de la Base de Données
-
 Initialisez l'application Web et la structure SQL.
-Installer les dépendances Ruby
-bundle install
 
-Créer la base et la table 'metrics'
-rails db:create
-rails db:migrate
+    # Installer les dépendances Ruby
+    bundle install
+
+    # Créer la base et la table 'metrics'
+    rails db:create
+    rails db:migrate
 
 ### 2. Compilation de l'Agent C
 
 Compilez le programme de surveillance.
-cd agent_c
-make
-Cela génère un exécutable nommé 'monitor'
+    cd agent_c
+    make
+    # Cela génère un exécutable nommé 'monitor'
 
 ## Utilisation
 
 Pour voir le projet fonctionner, vous devez lancer deux terminaux simultanés.
 
 ### Terminal 1 : Le Serveur Web
-À la racine du projet
-rails server
-Le site sera accessible sur http://localhost:3000
+    # À la racine du projet
+    rails server
+    # Le site sera accessible sur http://localhost:3000
 
 ### Terminal 2 : La Sonde Système (Agent C)
-Dans le dossier agent_c
-./monitor
-Le programme commencera à envoyer des données à la BDD.
-### Appuyez sur Ctrl+C pour arrêter.
+    # Dans le dossier agent_c
+    ./monitor
+    # Le programme commencera à envoyer des données à la BDD.
+    # Appuyez sur Ctrl+C pour arrêter.
 
 ## Roadmap & Fonctionnalités
 
-    [x] Phase 1 : Infrastructure (Rails + Postgres + LibPQ configurés)
+- [x] *Phase 1 : Infrastructure** (Rails + Postgres + LibPQ configurés)
+- [x] **Phase 2 : Base de Données** (Modèle Metric créé et migré)
+- [ ] **Phase 3 : Agent C**
 
-    [x] Phase 2 : Base de Données (Modèle Metric créé et migré)
+    - [ ] Connexion PostgreSQL via C
+    - [ ] Algorithme de lecture CPU (/proc/stat)
+    - [ ] Algorithme de lecture RAM (/proc/meminfo)
 
-    [ ] Phase 3 : Agent C
+- [ ] **Phase 4 : Interface Web**
 
-        [ ] Connexion PostgreSQL via C
-
-        [ ] Algorithme de lecture CPU (/proc/stat)
-
-        [ ] Algorithme de lecture RAM (/proc/meminfo)
-
-    [ ] Phase 4 : Interface Web
-
-        [ ] Contrôleur et API JSON
-
-        [ ] Intégration Graphique (Chart.js)
+    - [ ] Contrôleur et API JSON
+    - [ ] Intégration Graphique (Chart.js)
 
 ## Auteur
-
-Projet développé par [Votre Nom] dans le cadre d'un portfolio Full Stack (Programmation Système + Web). License MIT.
+Projet développé par **KONG Chaosok** dans le cadre d'un portfolio Full Stack (Programmation Système + Web).
