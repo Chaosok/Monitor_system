@@ -129,9 +129,11 @@ Compilez le programme de surveillance.
 Pour voir le projet fonctionner, vous devez lancer deux terminaux simultanés.
 
 ### Terminal 1 : Le Serveur Web
+    `bash`
     # À la racine du projet
     rails server
-    # Le site sera accessible sur http://localhost:3000.
+    # Le site sera accessible sur http://localhost:3000
+    `bash`
 
 ### Terminal 2 : La Sonde Système (Agent C)
     # Dans le dossier agent_c
