@@ -133,8 +133,10 @@ Pour voir le projet fonctionner, vous devez lancer deux terminaux simultanés.
     # À la racine du projet
     rails server
     # Le site sera accessible sur http://localhost:3000
-###
-### Terminal 2 : La Sonde Système (Agent C)
+
+---
+
+### Terminal 2 : La Sonde Système (Agent C)
 
     # Dans le dossier agent_c
     ./monitor
