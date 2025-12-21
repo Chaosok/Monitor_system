@@ -1,2 +1,58 @@
-<h1>Dashboards#index</h1>
-<p>Find me in app/views/dashboards/index.html.erb</p>
+<div style="width: 80%; margin: 50px auto; font-family: sans-serif; text-align: center;">
+  <h1>🖥️ SysMonitor Dashboard</h1>
+  <p>Surveillance en temps réel du serveur</p>
+  
+  <canvas id="myChart"></canvas>
+  
+  <p style="color: gray; font-size: 0.8em; margin-top: 20px;">
+    Mise à jour automatique toutes les 5 secondes.
+  </p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+  // On récupère les données envoyées par Ruby (converties en JSON)
+  const labels = <%= raw @labels.to_json %>;
+  const cpuData = <%= @cpu_data.to_json %>;
+  const ramData = <%= @ram_data.to_json %>;
+
+  const ctx = document.getElementById('myChart');
+
+  new Chart(ctx, {
+    type: 'line', // Type de graphique : Ligne
+    data: {
+      labels: labels, // Les heures (Axe X)
+      datasets: [
+        {
+          label: 'Utilisation CPU (%)',
+          data: cpuData,
+          borderColor: 'rgb(255, 99, 132)', // Rouge
+          tension: 0.3, // Pour arrondir les courbes
+          fill: true
+        },
+        {
+          label: 'Utilisation RAM (%)',
+          data: ramData,
+          borderColor: 'rgb(54, 162, 235)', // Bleu
+          tension: 0.3,
+          fill: true
+        }
+      ]
+    },
+    options: {
+      scales: {
+        y: {
+          beginAtZero: true,
+          max: 100 // Le pourcentage max est 100%
+        }
+      },
+      animation: false // On désactive l'animation pour le rafraichissement
+    }
+  });
+
+  // 3. Petit script pour rafraîchir la page toutes les 5 secondes
+  setTimeout(function(){
+     window.location.reload(1);
+  }, 5000);
+</script>
