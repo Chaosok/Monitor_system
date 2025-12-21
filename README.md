@@ -133,6 +133,7 @@ Pour voir le projet fonctionner, vous devez lancer deux terminaux simultanés.
     rails server
     # Le site sera accessible sur http://localhost:3000
 
+
 ### Terminal 2 : La Sonde Système (Agent C)
     # Dans le dossier agent_c
     ./monitor
@@ -141,18 +142,18 @@ Pour voir le projet fonctionner, vous devez lancer deux terminaux simultanés.
 
 ## Roadmap & Fonctionnalités
 
-- [x] *Phase 1 : Infrastructure** (Rails + Postgres + LibPQ configurés)
+- [x] **Phase 1 : Infrastructure** (Rails + Postgres + LibPQ configurés)
 - [x] **Phase 2 : Base de Données** (Modèle Metric créé et migré)
-- [ ] **Phase 3 : Agent C**
+- [x] **Phase 3 : Agent C**
 
-    - [ ] Connexion PostgreSQL via C
-    - [ ] Algorithme de lecture CPU (/proc/stat)
-    - [ ] Algorithme de lecture RAM (/proc/meminfo)
+    - [x] Connexion PostgreSQL via C
+    - [x] Algorithme de lecture CPU (/proc/stat)
+    - [x] Algorithme de lecture RAM (/proc/meminfo)
 
-- [ ] **Phase 4 : Interface Web**
+- [x] **Phase 4 : Interface Web**
 
-    - [ ] Contrôleur et API JSON
-    - [ ] Intégration Graphique (Chart.js)
+    - [x] Contrôleur et API JSON
+    - [x] Intégration Graphique (Chart.js)
 
 ## Auteur
 Projet développé par **KONG Chaosok** dans le cadre d'un portfolio Full Stack (Programmation Système + Web).
