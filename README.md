@@ -1,24 +1,23 @@
-# SysMonitor: Hybrid System Monitoring Solution
+# SysMonitor : Solution de Monitoring Hybride (C / Ruby on Rails)
 
-**SysMonitor** is a real-time server monitoring solution that bridges the gap between **System Programming (C)** and **Modern Web Development (Ruby on Rails)**.
+**SysMonitor** est une application de surveillance de serveur en temps réel. Elle démontre une intégration technique avancée entre la programmation système bas niveau (C) et le développement web moderne (Ruby on Rails).
 
-It consists of a lightweight C agent that interacts directly with the Linux Kernel to harvest metrics (CPU, RAM) and a Rails dashboard to visualize this data historically.
+Le projet est conçu pour collecter des métriques critiques (CPU, RAM) directement depuis le noyau Linux et les restituer via un tableau de bord web interactif.
 
 ---
 
-## Architecture
+## Architecture Technique
 
-The project follows a Producer/Consumer architecture decoupled by a PostgreSQL database.
+Le projet repose sur une architecture **Producteur / Consommateur** découplée par une base de données PostgreSQL.
 
 ```mermaid
 classDiagram
-    %% --- ZONE 1 : C SYSTEM AGENT (Producer) ---
+    %% --- ZONE 1 : AGENT SYSTÈME C (Producteur) ---
     namespace C_System_Agent {
         class MonitorAgent {
             -PGconn* db_connection
             -int is_running
             +main() int
-            +setup_signals() void
             +connect_db() void
             +collect_and_save() void
         }
@@ -31,7 +30,7 @@ classDiagram
         }
     }
 
-    %% --- ZONE 2 : DATABASE (Pivot) ---
+    %% --- ZONE 2 : BASE DE DONNEES (Pivot) ---
     namespace Database {
         class PostgreSQL_Metrics_Table {
             <<Table SQL>>
@@ -42,7 +41,7 @@ classDiagram
         }
     }
 
-    %% --- ZONE 3 : WEB APP (Consumer) ---
+    %% --- ZONE 3 : WEB APP (Consommateur) ---
     namespace Web_Application {
         class MetricModel {
             <<ActiveRecord>>
@@ -51,33 +50,14 @@ classDiagram
         class DashboardController {
             +index()
         }
-        class BrowserView {
-            <<HTML/JS>>
-            +Chart.js Canvas
+        class View_ChartJS {
+            <<Frontend>>
+            +render_graph()
         }
     }
 
-    MonitorAgent *-- SysStats : Instantiates
+    MonitorAgent *-- SysStats : Instancie
     MonitorAgent ..> PostgreSQL_Metrics_Table : INSERT (LibPQ)
     PostgreSQL_Metrics_Table <.. MetricModel : ORM Mapping
     DashboardController --> MetricModel : SELECT
-    DashboardController --> BrowserView : Renders
-
-#Tech Stack
-System Agent (The Probe)
-
-    Language: C (C99 Standard)
-
-    Libraries: libpq (PostgreSQL C Interface)
-
-    System Calls: Direct reading of /proc/stat and /proc/meminfo
-
-    Features: Low memory footprint, Daemon mode ready.
-
-Web Dashboard (The View)
-
-    Framework: Ruby on Rails 7
-
-    Database: PostgreSQL
-
-    Frontend: HTML5, CSS3, JavaScript (Chart.js for data visualization)
+    DashboardController --> View_ChartJS : Affiche
