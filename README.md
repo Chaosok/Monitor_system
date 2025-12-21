@@ -70,7 +70,7 @@ classDiagram
 1. L'Agent C lit /proc/stat et /proc/meminfo toutes les 5 secondes (appels systèmes).
 2. Il traite les données brutes et calcule les pourcentages d'utilisation.
 3. Il insère les résultats dans PostgreSQL via la librairie libpq.
-4 . L'application Rails interroge la base de données et affiche l'historique via Chart.js.
+4. L'application Rails interroge la base de données et affiche l'historique via Chart.js.
 
 ---
 
