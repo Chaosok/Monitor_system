@@ -63,8 +63,8 @@ classDiagram
     DashboardController --> View_ChartJS : Affiche
     ```
     
-
-    Flux de données
+---
+## Flux de données
 
     L'Agent C lit /proc/stat et /proc/meminfo toutes les 5 secondes (appels systèmes).
 
@@ -74,8 +74,8 @@ classDiagram
 
     L'application Rails interroge la base de données et affiche l'historique via Chart.js.
 
-Stack Technologique
-🖥️ Backend Système (L'Agent)
+## Stack Technologique
+### Backend Système (L'Agent)
 
     Langage : C (Standard C99)
 
@@ -85,7 +85,7 @@ Stack Technologique
 
     Performance : Allocation mémoire optimisée, démon léger.
 
-🌐 Frontend & Web (Le Dashboard)
+### Frontend & Web (Le Dashboard)
 
     Framework : Ruby on Rails 7 (Architecture MVC)
 
@@ -93,7 +93,7 @@ Stack Technologique
 
     Frontend : HTML5, CSS3, JavaScript (Chart.js)
 
-Structure du Projet
+## Structure du Projet
 system_monitor/
 ├── agent_c/            # Code source du programme C
 │   ├── main.c          # Point d'entrée et gestion DB
@@ -106,8 +106,8 @@ system_monitor/
 ├── db/                 # Migrations SQL
 └── config/             # Configuration (routes, database.yml)
 
-Installation et Démarrage
-Prérequis
+## Installation et Démarrage
+### Prérequis
 
     Linux (Ubuntu/Debian) ou WSL2
 
@@ -117,39 +117,39 @@ Prérequis
 
     Ruby 3.2+ & Rails 7
 
-1. Configuration de la Base de Données
+### 1. Configuration de la Base de Données
 
 Initialisez l'application Web et la structure SQL.
-# Installer les dépendances Ruby
+Installer les dépendances Ruby
 bundle install
 
-# Créer la base et la table 'metrics'
+Créer la base et la table 'metrics'
 rails db:create
 rails db:migrate
 
-2. Compilation de l'Agent C
+### 2. Compilation de l'Agent C
 
 Compilez le programme de surveillance.
 cd agent_c
 make
-# Cela génère un exécutable nommé 'monitor'
+Cela génère un exécutable nommé 'monitor'
 
-Utilisation
+## Utilisation
 
 Pour voir le projet fonctionner, vous devez lancer deux terminaux simultanés.
 
-Terminal 1 : Le Serveur Web
-# À la racine du projet
+### Terminal 1 : Le Serveur Web
+À la racine du projet
 rails server
-# Le site sera accessible sur http://localhost:3000
+Le site sera accessible sur http://localhost:3000
 
-Terminal 2 : La Sonde Système (Agent C)
-# Dans le dossier agent_c
+### Terminal 2 : La Sonde Système (Agent C)
+Dans le dossier agent_c
 ./monitor
-# Le programme commencera à envoyer des données à la BDD.
-# Appuyez sur Ctrl+C pour arrêter.
+Le programme commencera à envoyer des données à la BDD.
+### Appuyez sur Ctrl+C pour arrêter.
 
-Roadmap & Fonctionnalités
+## Roadmap & Fonctionnalités
 
     [x] Phase 1 : Infrastructure (Rails + Postgres + LibPQ configurés)
 
@@ -169,6 +169,6 @@ Roadmap & Fonctionnalités
 
         [ ] Intégration Graphique (Chart.js)
 
-Auteur
+## Auteur
 
 Projet développé par [Votre Nom] dans le cadre d'un portfolio Full Stack (Programmation Système + Web). License MIT.
