@@ -1,24 +1,83 @@
-# README
+# SysMonitor: Hybrid System Monitoring Solution
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+**SysMonitor** is a real-time server monitoring solution that bridges the gap between **System Programming (C)** and **Modern Web Development (Ruby on Rails)**.
 
-Things you may want to cover:
+It consists of a lightweight C agent that interacts directly with the Linux Kernel to harvest metrics (CPU, RAM) and a Rails dashboard to visualize this data historically.
 
-* Ruby version
+---
 
-* System dependencies
+## Architecture
 
-* Configuration
+The project follows a Producer/Consumer architecture decoupled by a PostgreSQL database.
 
-* Database creation
+```mermaid
+classDiagram
+    %% --- ZONE 1 : C SYSTEM AGENT (Producer) ---
+    namespace C_System_Agent {
+        class MonitorAgent {
+            -PGconn* db_connection
+            -int is_running
+            +main() int
+            +setup_signals() void
+            +connect_db() void
+            +collect_and_save() void
+        }
+        class SysStats {
+            <<struct>>
+            +double cpu_percent
+            +double ram_percent
+            +read_proc_stat()
+            +read_mem_info()
+        }
+    }
 
-* Database initialization
+    %% --- ZONE 2 : DATABASE (Pivot) ---
+    namespace Database {
+        class PostgreSQL_Metrics_Table {
+            <<Table SQL>>
+            +BIGINT id
+            +FLOAT cpu_usage
+            +FLOAT ram_usage
+            +TIMESTAMP created_at
+        }
+    }
 
-* How to run the test suite
+    %% --- ZONE 3 : WEB APP (Consumer) ---
+    namespace Web_Application {
+        class MetricModel {
+            <<ActiveRecord>>
+            +self.recent(limit)
+        }
+        class DashboardController {
+            +index()
+        }
+        class BrowserView {
+            <<HTML/JS>>
+            +Chart.js Canvas
+        }
+    }
 
-* Services (job queues, cache servers, search engines, etc.)
+    MonitorAgent *-- SysStats : Instantiates
+    MonitorAgent ..> PostgreSQL_Metrics_Table : INSERT (LibPQ)
+    PostgreSQL_Metrics_Table <.. MetricModel : ORM Mapping
+    DashboardController --> MetricModel : SELECT
+    DashboardController --> BrowserView : Renders
 
-* Deployment instructions
+#Tech Stack
+System Agent (The Probe)
 
-* ...
+    Language: C (C99 Standard)
+
+    Libraries: libpq (PostgreSQL C Interface)
+
+    System Calls: Direct reading of /proc/stat and /proc/meminfo
+
+    Features: Low memory footprint, Daemon mode ready.
+
+Web Dashboard (The View)
+
+    Framework: Ruby on Rails 7
+
+    Database: PostgreSQL
+
+    Frontend: HTML5, CSS3, JavaScript (Chart.js for data visualization)
