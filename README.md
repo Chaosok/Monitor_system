@@ -184,6 +184,7 @@ Pour valider la réactivité de l'algorithme de calcul et l'affichage des alerte
 cat /dev/urandom > /dev/null
 ```
 ### 3. **Test unitaire:**
+Validation de l'intégrité des données dans la base PostgreSQL :
 ```bash
 rails test
 ```
