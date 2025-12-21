@@ -67,31 +67,24 @@ classDiagram
 
 ## Flux de données
 
-1. L'Agent C lit /proc/stat et /proc/meminfo toutes les 5 secondes (appels systèmes).
+1. **L'Agent C** lit /proc/stat et /proc/meminfo toutes les 5 secondes (appels systèmes).
 2. Il traite les données brutes et calcule les pourcentages d'utilisation.
-3. Il insère les résultats dans PostgreSQL via la librairie libpq.
-4. L'application Rails interroge la base de données et affiche l'historique via Chart.js.
-
----
+3. Il insère les résultats dans **PostgreSQL** via la librairie libpq.
+4. L'application **Rails** interroge la base de données et affiche l'historique via **Chart.js**.
 
 ## Stack Technologique
 ### Backend Système (L'Agent)
 
-    Langage : C (Standard C99)
-
-    Librairies : libpq (Interface C native pour PostgreSQL)
-
-    Système : Appels systèmes Linux (Lecture fichiers /proc)
-
-    Performance : Allocation mémoire optimisée, démon léger.
+-**Langage** : C (Standard C99)
+-**Librairies** : libpq (Interface C native pour PostgreSQL)
+-**Système** : Appels systèmes Linux (Lecture fichiers /proc)
+-**Performance** : Allocation mémoire optimisée, démon léger.
 
 ### Frontend & Web (Le Dashboard)
 
-    Framework : Ruby on Rails 7 (Architecture MVC)
-
-    Base de données : PostgreSQL
-
-    Frontend : HTML5, CSS3, JavaScript (Chart.js)
+-**Framework** : Ruby on Rails 7 (Architecture MVC)
+-**Base de données** : PostgreSQL
+-**Frontend** : HTML5, CSS3, JavaScript (Chart.js)
 
 ## Structure du Projet
 system_monitor/
