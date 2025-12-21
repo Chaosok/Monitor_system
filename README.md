@@ -197,5 +197,14 @@ rails test
 * **Architecture Découplée :** Si le serveur Web Rails tombe, l'agent C continue de collecter les données. Si l'agent s'arrête, le serveur Web affiche les données historiques.
 * **Requêtes SQL Optimisées :** Utilisation d'index sur le champ `created_at` pour garantir des graphiques rapides même après des millions de lignes insérées.
 
+### Qualité & Tests
+
+Le projet inclut des tests automatisés pour garantir la fiabilité des données :
+
+1. **Tests d'Intégration :** Vérification de la disponibilité du Dashboard (`rails test:controllers`).
+2. **Validations de Modèle :** Protection contre les données erronées (ex: CPU > 100%).
+3. **Tests de Stress :** Script de charge processeur pour valider les alertes visuelles.
+
+
 ## Auteur
 Projet développé par **KONG Chaosok** dans le cadre d'un portfolio Full Stack (Programmation Système + Web).
