@@ -158,5 +158,15 @@ Pour voir le projet fonctionner, vous devez lancer deux terminaux simultanés.
     - [x] Contrôleur et API JSON
     - [x] Intégration Graphique (Chart.js)
 
+- [x] **Phase 5 : Dashboard Dynamique (Live)**
+    - [x] Mise à jour en temps réel via l'API Fetch (AJAX)
+    - [x] Système d'alertes visuelles (Changement de couleur dynamique)
+    - [x] Widgets de résumé (Cartes CPU/RAM)
+
+- [ ] **Phase 6 : Évolutions Futures**
+    - [ ] Notifications par email/Discord en cas de surcharge.
+    - [ ] Support multi-serveurs (Agents distants).
+    - [ ] Export des données au format CSV/PDF.
+
 ## Auteur
 Projet développé par **KONG Chaosok** dans le cadre d'un portfolio Full Stack (Programmation Système + Web).

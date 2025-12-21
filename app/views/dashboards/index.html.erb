@@ -1,58 +1,84 @@
-<div style="width: 80%; margin: 50px auto; font-family: sans-serif; text-align: center;">
-  <h1>🖥️ SysMonitor Dashboard</h1>
-  <p>Surveillance en temps réel du serveur</p>
+<div style="width: 80%; margin: 30px auto; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+  <div style="display: flex; justify-content: space-between; align-items: center;">
+    <h1>SysMonitor <span style="color: #2ecc71; font-size: 0.5em;">● LIVE</span></h1>
+    <div id="status" style="font-size: 0.9em; color: gray;">Synchronisation...</div>
+  </div>
   
-  <canvas id="myChart"></canvas>
-  
-  <p style="color: gray; font-size: 0.8em; margin-top: 20px;">
-    Mise à jour automatique toutes les 5 secondes.
-  </p>
+  <canvas id="myChart" height="100"></canvas>
+
+  <div style="margin-top: 20px; display: flex; gap: 20px;">
+    <div style="padding: 15px; border: 1px solid #ddd; border-radius: 8px; flex: 1; text-align: center;">
+      <h3 style="margin: 0;">CPU</h3>
+      <div id="cpu-val" style="font-size: 2em; font-weight: bold;">-- %</div>
+    </div>
+    <div style="padding: 15px; border: 1px solid #ddd; border-radius: 8px; flex: 1; text-align: center;">
+      <h3 style="margin: 0;">RAM</h3>
+      <div id="ram-val" style="font-size: 2em; font-weight: bold;">-- %</div>
+    </div>
+  </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <script>
-  // On récupère les données envoyées par Ruby (converties en JSON)
-  const labels = <%= raw @labels.to_json %>;
-  const cpuData = <%= @cpu_data.to_json %>;
-  const ramData = <%= @ram_data.to_json %>;
-
-  const ctx = document.getElementById('myChart');
-
-  new Chart(ctx, {
-    type: 'line', // Type de graphique : Ligne
+  const ctx = document.getElementById('myChart').getContext('2d');
+  
+  // Initialisation du graphique vide
+  const myChart = new Chart(ctx, {
+    type: 'line',
     data: {
-      labels: labels, // Les heures (Axe X)
+      labels: [],
       datasets: [
-        {
-          label: 'Utilisation CPU (%)',
-          data: cpuData,
-          borderColor: 'rgb(255, 99, 132)', // Rouge
-          tension: 0.3, // Pour arrondir les courbes
-          fill: true
-        },
-        {
-          label: 'Utilisation RAM (%)',
-          data: ramData,
-          borderColor: 'rgb(54, 162, 235)', // Bleu
-          tension: 0.3,
-          fill: true
-        }
+        { label: 'CPU (%)', data: [], borderColor: '#ff6384', backgroundColor: 'rgba(255, 99, 132, 0.1)', fill: true, tension: 0.4 },
+        { label: 'RAM (%)', data: [], borderColor: '#36a2eb', backgroundColor: 'rgba(54, 162, 235, 0.1)', fill: true, tension: 0.4 }
       ]
     },
     options: {
-      scales: {
-        y: {
-          beginAtZero: true,
-          max: 100 // Le pourcentage max est 100%
-        }
-      },
-      animation: false // On désactive l'animation pour le rafraichissement
+      scales: { y: { min: 0, max: 100 } },
+      animation: { duration: 800 }
     }
   });
 
-  // 3. Petit script pour rafraîchir la page toutes les 5 secondes
-  setTimeout(function(){
-     window.location.reload(1);
-  }, 5000);
+  // Fonction pour récupérer les données en AJAX
+  async function updateData() {
+    try {
+      const response = await fetch('/?format=json');
+      const data = await response.json();
+      
+      // Extraction des labels (heures) et des valeurs
+      const labels = data.map(m => new Date(m.created_at).toLocaleTimeString());
+      const cpuVals = data.map(m => m.cpu_usage);
+      const ramVals = data.map(m => m.ram_usage);
+
+      // Mise à jour du graphique
+      myChart.data.labels = labels;
+      myChart.data.datasets[0].data = cpuVals;
+      myChart.data.datasets[1].data = ramVals;
+
+      // --- LOGIQUE DALERTE ---
+      const lastCpu = cpuVals[cpuVals.length - 1];
+      document.getElementById('cpu-val').innerText = lastCpu.toFixed(1) + " %";
+      
+      // Changer la couleur si dépassement de seuil
+
+      if (lastCpu > 90) {
+        document.getElementById('cpu-val').style.color = '#e74c3c'; // Rouge
+      } else if (lastCpu > 70) {
+        document.getElementById('cpu-val').style.color = '#f39c12'; // Orange
+      } else {
+        document.getElementById('cpu-val').style.color = '#2c3e50';
+      }
+
+      document.getElementById('ram-val').innerText = ramVals[ramVals.length - 1].toFixed(1) + " %";
+      
+      myChart.update();
+      document.getElementById('status').innerText = "Dernière mise à jour : " + new Date().toLocaleTimeString();
+    } catch (error) {
+      console.error("Erreur de synchro :", error);
+    }
+}
+
+  // Lancer la mise à jour toutes les 3 secondes
+  setInterval(updateData, 3000);
+  updateData(); // Lancer une fois au démarrage
 </script>

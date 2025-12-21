@@ -15,10 +15,10 @@ int main() {
     PGconn *conn = PQconnectdb(conninfo);
 
     if (PQstatus(conn) != CONNECTION_OK) {
-        fprintf(stderr, "❌ Connexion échouée: %s", PQerrorMessage(conn));
+        fprintf(stderr, " Connexion échouée: %s", PQerrorMessage(conn));
         exit_nicely(conn);
     }
-    printf("✅ Connecté à la BDD. Démarrage du monitoring (Ctrl+C pour arrêter)...\n");
+    printf(" Connecté à la BDD. Démarrage du monitoring (Ctrl+C pour arrêter)...\n");
 
     CpuStats prev_stats, curr_stats;
     
@@ -44,10 +44,10 @@ int main() {
         PGresult *res = PQexec(conn, query);
         
         if (PQresultStatus(res) != PGRES_COMMAND_OK) {
-            fprintf(stderr, "⚠️ Erreur SQL: %s", PQerrorMessage(conn));
+            fprintf(stderr, " Erreur SQL: %s", PQerrorMessage(conn));
         } else {
             // Affiche le résultat dans le terminal
-            printf("📡 CPU: %.2f%% | RAM: %.2f%% (Envoyé)\n", cpu_percent, ram_percent);
+            printf(" CPU: %.2f%% | RAM: %.2f%% (Envoyé)\n", cpu_percent, ram_percent);
         }
         PQclear(res);
 
