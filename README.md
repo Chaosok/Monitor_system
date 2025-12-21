@@ -61,9 +61,9 @@ classDiagram
     PostgreSQL_Metrics_Table <.. MetricModel : ORM Mapping
     DashboardController --> MetricModel : SELECT
     DashboardController --> View_ChartJS : Affiche
-    ```
     
 ---
+
 ## Flux de données
 
     L'Agent C lit /proc/stat et /proc/meminfo toutes les 5 secondes (appels systèmes).
@@ -73,6 +73,7 @@ classDiagram
     Il insère les résultats dans PostgreSQL via la librairie libpq.
 
     L'application Rails interroge la base de données et affiche l'historique via Chart.js.
+---
 
 ## Stack Technologique
 ### Backend Système (L'Agent)
