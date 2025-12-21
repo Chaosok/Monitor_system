@@ -82,9 +82,9 @@ classDiagram
 
 ### Frontend & Web (Le Dashboard)
 
--**Framework** : Ruby on Rails 7 (Architecture MVC).
--**Base de données** : PostgreSQL.
--**Frontend** : HTML5, CSS3, JavaScript (Chart.js).
+- **Framework** : Ruby on Rails 7 (Architecture MVC).
+- **Base de données** : PostgreSQL.
+- **Frontend** : HTML5, CSS3, JavaScript (Chart.js).
 
 ## Structure du Projet
     system_monitor/
