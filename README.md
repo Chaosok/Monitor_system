@@ -188,15 +188,13 @@ cat /dev/urandom > /dev/null
 rails test
 ```
 
-## "Performance & Optimisation:"
+## Performance & Optimisation:
 
-```markdown
-## Optimisations Techniques
+### Optimisations Techniques
 
 * **Faible Empreinte :** L'agent C consomme moins de 0.1% de CPU et seulement 4Mo de RAM, ce qui le rend invisible pour le système surveillé.
 * **Architecture Découplée :** Si le serveur Web Rails tombe, l'agent C continue de collecter les données. Si l'agent s'arrête, le serveur Web affiche les données historiques.
 * **Requêtes SQL Optimisées :** Utilisation d'index sur le champ `created_at` pour garantir des graphiques rapides même après des millions de lignes insérées.
-```
 
 ## Auteur
 Projet développé par **KONG Chaosok** dans le cadre d'un portfolio Full Stack (Programmation Système + Web).
