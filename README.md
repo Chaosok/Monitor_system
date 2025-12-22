@@ -143,6 +143,11 @@ Pour voir le projet fonctionner, vous devez lancer deux terminaux simultanés.
     # Le programme commencera à envoyer des données à la BDD.
     # Appuyez sur Ctrl+C pour arrêter.
 
+---
+
+### Détails de l'utilisation 
+**Veuillez_consulter le dossier utilisation_detaillee.txt(.pdf)**
+
 ## Roadmap & Fonctionnalités
 
 - [x] **Phase 1 : Infrastructure** (Rails + Postgres + LibPQ configurés)
