@@ -1,3 +1,4 @@
+#define _DEFAULT_SOURCE
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h> // Pour la fonction sleep()
@@ -35,12 +36,15 @@ int main() {
         // C. Calculer la différence (le %)
         double cpu_percent = calculate_cpu_usage(&prev_stats, &curr_stats);
 
-        double ram_percent = get_ram_usage(); 
+        double ram_percent = get_ram_usage();
+
+        // nom de machine
+        char hostname[64];
+        gethostname(hostname, sizeof(hostname));
 
         // D. Envoyer à Postgres
         char query[256];
-        sprintf(query, "INSERT INTO metrics (cpu_usage, ram_usage, created_at, updated_at) VALUES (%.2f, %.2f, NOW(), NOW())", cpu_percent, ram_percent);
-
+        sprintf(query, "INSERT INTO metrics (cpu_usage, ram_usage, hostname, created_at, updated_at) VALUES (%.2f, %.2f, '%s', NOW(), NOW())", cpu_percent, ram_percent, hostname);
         PGresult *res = PQexec(conn, query);
         
         if (PQresultStatus(res) != PGRES_COMMAND_OK) {

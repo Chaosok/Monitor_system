@@ -1,7 +1,13 @@
 <div style="width: 80%; margin: 30px auto; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
   <div style="display: flex; justify-content: space-between; align-items: center;">
-    <h1>SysMonitor <span style="color: #2ecc71; font-size: 0.5em;">● LIVE</span></h1>
+    <h1> SysMonitor <span id="server-name" style="font-size: 0.4em; background: #eee; padding: 2px 8px; border-radius: 4px; vertical-align: middle;">Détection...</span></h1>
     <div id="status" style="font-size: 0.9em; color: gray;">Synchronisation...</div>
+
+    <div style="text-align: right;">
+      <%= link_to "=> Télécharger l'historique (CSV) <=", root_path(format: :csv), class: "btn-download" %>
+      <div id="status" style="font-size: 0.8em; color: gray; margin-top: 10px;">Synchronisation...</div>
+    </div>
+
   </div>
   
   <canvas id="myChart" height="100"></canvas>
@@ -17,6 +23,24 @@
     </div>
   </div>
 </div>
+
+<style>
+  .btn-download {
+    display: inline-block;
+    padding: 10px 18px;
+    background-color: #2c3e50;
+    color: white !important;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 0.85em;
+    font-weight: bold;
+    transition: background 0.3s;
+  }
+  .btn-download:hover {
+    background-color: #34495e;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  }
+</style>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
@@ -44,6 +68,10 @@
     try {
       const response = await fetch('/?format=json');
       const data = await response.json();
+      if (data.length > 0) {
+        // On affiche le hostname du dernier enregistrement reçu
+        document.getElementById('server-name').innerText = "Serveur : " + data[data.length - 1].hostname;
+        }
       
       // Extraction des labels (heures) et des valeurs
       const labels = data.map(m => new Date(m.created_at).toLocaleTimeString());
